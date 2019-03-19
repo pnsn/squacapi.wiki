@@ -11,6 +11,6 @@
 1. added and configured flake8 in app/.flake8
 1. added core app `docker-compose run app sh -c "python manage.py startapp core"`
 1.removed following files from core
-  views
-  tests.py (replace with tests folder)
+  * views
+  * tests.py (replace with tests folder)
 
