@@ -6,6 +6,11 @@
 1. `docker-compose build`
 1. Create app: `docker-compose run app sh -c "django-admin.py  startproject app ." `
 1. commited
-1. added repo to circleci
-1. added .circleci/config.yml
+1. added repo to travis
+1. added .travis.yml
 1. added and configured flake8 in app/.flake8
+1. added core app `docker-compose run app sh -c "python manage.py startapp core"`
+1.removed following files from core
+  views
+  tests.py (replace with tests folder)
+
