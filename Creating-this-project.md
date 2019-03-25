@@ -15,4 +15,5 @@
   * tests.py (replace with tests folder)
 1. added wait_for_db command
 1. added postgres support in docker-compose and settings.py
+1. add custom user model to allow email as username
 
