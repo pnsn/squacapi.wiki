@@ -26,7 +26,7 @@ For example to run all tests
 
 ```docker volume prune```
 
-```docker-compose --rebuild```
+```docker-compose up --rebuild```
 
 ## Postgres psql
  to run the psql env locally
