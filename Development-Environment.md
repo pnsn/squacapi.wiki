@@ -2,7 +2,7 @@
 
 ```git clone https://github.com/pnsn/squacapi.git```
 
-```./mg.sh 'loaddata load_all'```
+```./mg.sh 'loaddata fixtures_all'```
 
 ```docker-compose up```
 
