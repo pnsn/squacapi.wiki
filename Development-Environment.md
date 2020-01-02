@@ -1,4 +1,4 @@
-To bootstrap dev env
+# To bootstrap dev env
 
 ```git clone https://github.com/pnsn/squacapi.git```
 
@@ -6,10 +6,25 @@ To bootstrap dev env
 
 ```docker-compose up```
 
-To rebuild app
+The app uses docker-compose to manage the app and db environments. See ./docker-compose.yml for container specifics. 
+
+The script mg.sh is just a wrapper around 
+
+```docker-compose run --rm  app sh -c "python manage.py $1" ```
+
+For example to run all tests
+
+```./mg.sh 'test && flake8'
+
+## To rebuild app
 
 ```docker-compose build```
 
-To rebuild db (drop existing db and rerun migrations)
+## To rebuild db (drop existing db and rerun migrations)
 
 ```docker-compose --rebuild```
+
+## Postgres psql
+ to run the psql env locally
+
+```./db.sh```
