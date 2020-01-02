@@ -22,6 +22,10 @@ For example to run all tests
 
 ## To rebuild db (drop existing db and rerun migrations)
 
+```docker rm squacapi_db```
+
+```docker volume prune```
+
 ```docker-compose --rebuild```
 
 ## Postgres psql
