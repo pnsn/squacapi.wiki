@@ -14,7 +14,7 @@ The script mg.sh is just a wrapper around
 
 For example to run all tests
 
-```./mg.sh 'test && flake8'
+```./mg.sh 'test && flake8' ```
 
 ## To rebuild app
 
