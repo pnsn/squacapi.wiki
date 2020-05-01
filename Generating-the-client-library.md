@@ -1,5 +1,25 @@
 The following steps generate the client python library:
 
-1. First run `docker run -v ${PWD}:/local --rm swaggerapi/swagger-codegen-cli generate -i https://squacapi.pnsn.org/swagger.json -l python  -o /local/.codegen/py `
-2. Then rename `swagger_client/api/_api.py` to `swagger_client/api/default_api.py`.
-3. Then go into `swagger_client/configuration.py` and change `self.host` to use `https` instead of `http`
+1. run bash script ./generate_swagger.sh
+2. Edit [squacapi_client/api_client.py](https://github.com/pnsn/squacapi_client/blob/master/squacapi_client/api_client.py#L102) def __call_api() method to add the following condition:
+```python
+if response_data.data.startswith('[') and not response_type.startswith('list['):
+            response_type = 'list[' + response_type + ']'
+```
+After line 163:
+```python
+
+        # perform request and return response
+        response_data = self.request(
+            method, url, query_params=query_params, headers=header_params,
+            post_params=post_params, body=body,
+            _preload_content=_preload_content,
+            _request_timeout=_request_timeout)
+
+        self.last_response = response_data
+        
+        if response_data.data.startswith('[') and not response_type.startswith('list['):
+            response_type = 'list[' + response_type + ']'
+
+        return_data = response_data
+```
