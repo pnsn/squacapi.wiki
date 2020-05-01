@@ -23,3 +23,13 @@ After line 163:
 
         return_data = response_data
 ```
+During deserialization of the response object the bulk create for measurements fails since the client thinks it is deserializing a single object and not a collection. By changing the response from:
+
+**ReadOnlyMeasurementSerializer**
+
+to 
+
+**list[ReadOnlyMeasurementSerializer]**
+
+The return object is properly deserialized into a list of ReadOnlyMeasurementSerializer objects
+
