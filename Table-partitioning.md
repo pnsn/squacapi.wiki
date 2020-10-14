@@ -13,10 +13,10 @@ In order to convert the existing table to a partitioned table the following step
 
 Copy schema from existing table:
  
-1)Migrate db schema and all data except measurements to RDS instance
-1)Save existing measurements schema to file named measurement.sql
-1)Drop measurement table
-1)Locally run `scripts/migrate_measurements.sh` which uses docker postges 12.4. See script for details
+1) Migrate db schema and all data except measurements to RDS instance
+1) Save existing measurements schema to file named measurement.sql
+1) Drop measurement table
+1) Locally run `scripts/migrate_measurements.sh` which uses docker postges 12.4. See script for details
 
 
 
