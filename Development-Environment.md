@@ -21,19 +21,6 @@ The script mg.sh is a helper script for docker-compose commands and is of the fo
 
 ```docker-compose run --rm  app sh -c "python manage.py $1" ```
 
-For example to run all tests
-
-```./mg.sh 'test && flake8' ```
-
-
-
-
-In docker 
-
-
-
-
-
 ## To rebuild app
 
 ```docker-compose build```
