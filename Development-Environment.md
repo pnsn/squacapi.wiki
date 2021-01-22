@@ -21,6 +21,14 @@ The script mg.sh is a helper script for docker-compose commands and is of the fo
 
 ```docker-compose run --rm  app sh -c "python manage.py $1" ```
 
+The test data has several users, whose email name maps to a role, and all share the same password.
+
+* admin@pnsn.org
+* reporter@pnsn.org
+* viewer@pnsn.org
+
+see /fixtures/fixtures_all.yml for a full list
+
 ## Running tests
 To run the entire test suite with flake8 lining
 
