@@ -10,7 +10,7 @@ Run docker-compose to build out the containers and run migrations
 
 Run bootstrap_db to bootstrap data for a dev env. This will stub out all data in the /fixtures/fixtures_all.yml as well as make days=n number of days of hourly measurements for a small set of channels and metrics. 
 
-```docker-compose run --rm  app sh -c "python manage.py bootstrap_db days=7" ``
+```docker-compose run --rm  app sh -c "python manage.py bootstrap_db days=7" ```
 
 or 
 
