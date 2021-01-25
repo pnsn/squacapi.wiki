@@ -14,7 +14,7 @@ Run bootstrap_db to bootstrap data for a dev env. This will stub out all data in
 
 or 
 
-```./mg.sh 'boostrap_db days=7'```
+```./mg.sh 'boostrap_db --days=7'```
 
 
 The script mg.sh is a helper script for docker-compose commands and is of the form:
