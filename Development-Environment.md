@@ -27,7 +27,7 @@ The test data has several users, whose email name maps to a role, and all share 
 * reporter@pnsn.org
 * viewer@pnsn.org
 
-see /fixtures/fixtures_all.yml for a full list
+see /fixtures/fixtures_all.json for a full list
 
 ## Running tests
 To run the entire test suite with flake8 lining
