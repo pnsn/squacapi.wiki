@@ -1,4 +1,4 @@
-If you're using windows, do [this](#Creating-a-Windows-environment) first.
+If you're using Windows, do [this](#Creating-a-Windows-environment) first.
 
 # To bootstrap dev env
 
