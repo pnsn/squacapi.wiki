@@ -1,3 +1,5 @@
+If you're using windows, do [this](#Creating-a-Windows-environment) first.
+
 # To bootstrap dev env
 
 ```git clone https://github.com/pnsn/squacapi.git```
@@ -58,3 +60,13 @@ To run file_name.py in app_name.test (note you don't need the .py in file_name)
  to run the psql env locally
 
 ```./db.sh```
+
+## Creating a Windows environment
+
+The best way to run this environment on windows is to use the [Windows Linux Subsystem](https://docs.microsoft.com/en-us/windows/wsl/install-win10).
+
+After following those directions to set it up, you will then need to install [docker](https://docs.docker.com/engine/install/ubuntu/) as you would in a ubuntu machine. You may also need to install python3 as you would on a Linux machine.
+
+You may now edit code on WSL2 using the VS Code installed on your windows machine by following these [instructions](https://code.visualstudio.com/blogs/2019/09/03/wsl2).
+
+After following these steps you may proceed to follow the rest of this guide.
