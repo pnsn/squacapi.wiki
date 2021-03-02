@@ -1,0 +1,1 @@
+The application uses travis-ci for CI/CD pipeline. Pull requests will trigger a deployment to production. To deploy to staging, merge changes into staging branch and push to origin. See  https://github.com/pnsn/squacapi/blob/master/.travis.yml
