@@ -1,7 +1,9 @@
 The following steps generate the client python library:
 
 1. run bash script ./generate_swagger.sh
-2. Edit [squacapi_client/api_client.py](https://github.com/pnsn/squacapi_client/blob/master/squacapi_client/api_client.py#L102) def __call_api() method to add the following condition:
+2. Edit [squacapi_client/api_client.py](https://github.com/pnsn/squacapi_client/blob/master/squacapi_client/api_client.py#L102) 
+
+def __call_api(): method to add the following condition:
 ```python
 if response_data.data.startswith('[') and not response_type.startswith('list['):
             response_type = 'list[' + response_type + ']'
