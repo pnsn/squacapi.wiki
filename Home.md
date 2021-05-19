@@ -7,13 +7,19 @@ __SQUAC__ Seismic Quality Assessment Console is built from:
 # squacapi
 
 ### <a id="Requirements"></a> Database/storage details
-The backend squacapi database is a **(mongo/postgres???)** that extends from 2020/10/20 to the present.  Any requests to get or attempts to post measurements earlier than Oct 2020 will result in an ungraceful error.  We may extend this further in the past.  As of May 2021, the database is **??? GB** with roughly **??? million rows**.
+The backend squacapi database is a high performance (**AWS technical term????**) AWS **(mongo/postgres???) DB** that extends from 2020/10/20 to the present.  Any requests to get or attempts to post measurements earlier than Oct 2020 will result in an ungraceful error.  We may extend this further in the past.  As of May 2021, the database is **??? GB** with roughly **??? million rows**.  The database of raw measurements at their original granularity is limited to the past **XX????** days in order to maintain reasonable performance.  Older measurements are available using their daily or monthly archives.  All measurements at their original granularity are stored in (very cheap) AWS S3 buckets.
+
+### <a id="Requirements"></a> Archives of measurements, aka how to make performance snappy
+Very large requests, e.g. "latency every 10 minutes for every station at PNSN for a month", can be prohibitively slow.  Also, we can't grow the database indefinitely.  Enter "archives".  Archives are the daily and monthly aggregates of raw measurements calculated using their original granularity. *min, max, mean, median, stdev, number of samples, 5th percentile, 10th percentile, 90th percentile, 95th percentile, min(abs(values)),* and *max(abs(values))* are available.
 
 ### <a id="Requirements"></a> Metrics
 Descriptions of metrics going into the database: [https://github.com/pnsn/station_metrics/blob/master/station_metrics.md](https://github.com/pnsn/station_metrics/blob/master/station_metrics.md).  
 Database details (metric_id, createtime etc.) of metrics (requires account): [http://squacapi.pnsn.org/v1.0/measurement/metrics](http://squacapi.pnsn.org/v1.0/measurement/metrics/)
 
-### <a id="Requirements"></a> Measurements details
+### <a id="Requirements"></a> Channels
+Channels in SQUAC are updated daily via [IRIS](http://service.iris.edu/fdsnws/station/1/) using [load_from_fdsn.py](https://github.com/pnsn/squacapi/blob/master/app/nslc/management/commands/load_from_fdsn.py) which has details on Lat/Lon boundaries, networks and channel types.  **Email squac@uw.edu????** if there are channels you'd like for us to consider adding.
+
+### <a id="Requirements"></a> Measurements: calculated where?
 As of May 2021, roughly 7 million rows (measurements) are being added to the database daily.  The measurements come basically from five sources and use [squacapi_client](https://github.com/pnsn/squacapi_client/wiki) to upload unless otherwise noted: 
 - latency and gap info sniffed from the four ShakeAlert centers with a 10-minute granularity for all ShakeAlert and all PNSN channels.  10 minutes behind real-time via [via sniffwave_tally](https://github.com/pnsn/sniffwave_tally).
 - power at 10, 5, 1, 0.2, 0.025 from [IRIS noise-psd](http://service.iris.edu/mustang/noise-psd/docs/1/help/) with hourly granularity.  The PSD calculations are too heavy for PNSN to calculate under current resources.  IRIS does not archive data/calculate PSDs for all ShakeAlert channels, e.g. some NCSN SMAs.  Usually about 3-4 days behind real-time.
@@ -21,8 +27,3 @@ As of May 2021, roughly 7 million rows (measurements) are being added to the dat
 - dozens of waveform based (mean, various spike counts, noise floor etc.) metrics with hourly granularity calculated at PNSN on ~14 CPUs and about 2-3 hours behind real-time.  
 - Hourly associated and unassociated EPIC trigger counts.  Uploaded by UCB ShakeAlert team.
 - Various experimental metrics from external folks test driving SQUAC.
-
-### <a id="Requirements"></a> Channels
-Channels in SQUAC are updated daily via [IRIS](http://service.iris.edu/fdsnws/station/1/) using [load_from_fdsn.py](https://github.com/pnsn/squacapi/blob/master/app/nslc/management/commands/load_from_fdsn.py) which has details on Lat/Lon boundaries, networks and channel types.  **Email squac@uw.edu????** if there are channels you'd like for us to consider adding.
-
-
