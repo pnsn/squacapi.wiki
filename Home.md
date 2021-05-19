@@ -1,10 +1,10 @@
 __SQUAC__ Seismic Quality Assessment Console is built from:
 
-[__squac__](https://github.com/pnsn/squac/wiki) the shiny graphical user interface (GUI) with dashboards and alarms.  
-[__squacapi__](squacapi.pnsn.org) an API for interacting with the backend database of billions of measurements from dozens of metrics on thousands of channels.  
+[__squac__](https://github.com/pnsn/squac/wiki) the shiny graphical user interface (GUI) with dashboards and alarms.  [squac.pnsn.org](https://squac.pnsn.org)  
+[__squacapi__](https://github.com/pnsn/squacapi/wiki) an API for interacting with the backend database of billions of measurements from dozens of metrics on thousands of channels.  [squacapi.pnsn.org](https://squacapi.pnsn.org)    
 [__squacapi_client__](https://github.com/pnsn/squacapi_client/wiki) the user friendly python client that makes reading from/writing to the squac database easy.  Great for data mining.
 
-# squacapi
+# squacapi  ([squacapi.pnsn.org](https://squacapi.pnsn.org))
 
 ### <a id="Requirements"></a> Database/storage details
 The backend squacapi database is a high performance (**AWS technical term????**) AWS **(mongo/postgres???) DB** that extends from 2020/10/20 to the present.  Any requests to get or attempts to post measurements earlier than Oct 2020 will result in an ungraceful error.  We may extend this further in the past.  As of May 2021, the database is **??? GB** with roughly **??? million rows**.  The database of raw measurements at their original granularity is limited to the past **XX????** days in order to maintain reasonable performance.  Older measurements are available using their daily or monthly archives.  All measurements at their original granularity are stored in (very cheap) AWS S3 buckets.
