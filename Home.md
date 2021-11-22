@@ -15,7 +15,7 @@ The backend squacapi database is a high performance AWS postgresDB that extends 
 Very large requests, e.g. "latency every 10 minutes for every station at PNSN for a month", can be prohibitively slow.  Also, we can't grow the database indefinitely.  Enter [table partitioning](https://github.com/pnsn/squacapi/wiki/Table-partitioning) aka "archives".  Archives are the daily and monthly aggregates of raw measurements calculated using the raw data in their original granularity. *min, max, mean, median, stdev, number of samples, 5th percentile, 10th percentile, 90th percentile, 95th percentile, min(abs(values)),* and *max(abs(values))* are available.
 
 ### <a id="Requirements"></a> Metrics
-Descriptions of metrics going into the database: [https://github.com/pnsn/station_metrics/blob/master/station_metrics.md](https://github.com/pnsn/station_metrics/blob/master/station_metrics.md).  
+Descriptions of metrics going into the database (does not include externally contributed metrics): [https://github.com/pnsn/station_metrics/blob/master/station_metrics.md](https://github.com/pnsn/station_metrics/blob/master/station_metrics.md).  
 Database details (metric_id, createtime etc.) of metrics (requires account): [http://squacapi.pnsn.org/v1.0/measurement/metrics](http://squacapi.pnsn.org/v1.0/measurement/metrics/)
 
 ### <a id="Requirements"></a> Channels
